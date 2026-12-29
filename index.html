@@ -2,10 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سباق السيارات 3D - PBR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>محاكي القيادة 3D - عالم مفتوح</title>
   <link rel="stylesheet" href="style.css" />
-  <!-- استدعاء مكتبة Three.js -->
   <script type="importmap">
     {
       "imports": {
@@ -15,24 +14,35 @@
   </script>
 </head>
 <body>
-  <div id="ui">
-    <h1>🏎️ سباق السيارات 3D</h1>
-    <div class="stats">
+  <div id="hud">
+    <h1>🚗 محاكي القيادة 3D</h1>
+    <div class="metrics">
       <span>السرعة: <strong id="speed">0</strong> كم/س</span>
-      <span>النقاط: <strong id="score">0</strong></span>
+      <span>المسافة: <strong id="distance">0</strong> م</span>
     </div>
-    <p class="hint">استخدم الأسهم (يمين / يسار / أعلى / أسفل) أو أزرار الشاشة</p>
+    <p class="controls-info">الأسهم أو WASD · أو استخدم الدركسيون والدواسات بالأسفل</p>
   </div>
 
-  <div id="gameOver" class="hidden">
-    <h2>انتهت اللعبة!</h2>
-    <p>نقاطك النهائية: <strong id="finalScore">0</strong></p>
-    <button id="restartBtn">إعادة اللعب</button>
+  <!-- الدركسيون (يسار الشاشة) -->
+  <div id="steeringContainer" aria-label="دركسيون التوجيه">
+    <div id="steeringWheel">
+      <div class="spoke spoke-left"></div>
+      <div class="spoke spoke-right"></div>
+      <div class="spoke spoke-bottom"></div>
+      <div class="hub"></div>
+    </div>
   </div>
 
-  <div class="touch-controls">
-    <button id="leftBtn">➡️</button>
-    <button id="rightBtn">⬅️</button>
+  <!-- دواسات البنزين والفرامل (يمين الشاشة) -->
+  <div class="pedals">
+    <button id="brakePedal" class="pedal brake" aria-label="فرامل">
+      <span>فرامل</span>
+      <small>BRAKE</small>
+    </button>
+    <button id="gasPedal" class="pedal gas" aria-label="بنزين">
+      <span>بنزين</span>
+      <small>GAS</small>
+    </button>
   </div>
 
   <script type="module" src="game.js"></script>
